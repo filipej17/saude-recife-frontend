@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Saude Recife{% endblock %}</title>
+  <meta name="theme-color" content="#0B5D5D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="{% static 'profissional/profissional.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteudo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="marca" href="{% url 'inicio' %}">
+        <span class="marca-selo" aria-hidden="true">SR</span>
+        Saude Recife
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alerta alerta-{% if message.tags == 'success' %}sucesso{% else %}erro{% endif %} mostrar" role="status">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  <footer class="rodape">Projeto Integrador &middot; Saude na Palma da Mao &middot; Senac PE</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
